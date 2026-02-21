@@ -464,7 +464,7 @@ else
     todo_list_trimmed = todo_list.map { |item| [task_to_text(item), item] }
 
     end_day = Date.today
-    if File.exists?(completed_file) && ! $opts[:force]
+    if File.exist?(completed_file) && ! $opts[:force]
       start_day = File.mtime(completed_file).to_date + 1
 
       unless $opts[:dry_run]
